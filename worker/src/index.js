@@ -10,6 +10,7 @@ import {
 import {
   dueReminders, forgetTeam, markOverdueAsSent, offsetsFor, parseReminders, sync, upcoming,
 } from "./scheduler.js";
+import { pollHealth } from "./health.js";
 
 const now = () => Math.floor(Date.now() / 1000);
 const json = (data, status = 200) =>
@@ -146,6 +147,15 @@ async function apiIngest(request, env) {
     }
   }
   stmts.push(db.setMetaStmt(env, "last_ingest", t));
+
+  // Track how long HLTV has been failing, so one-off hiccups don't email anyone.
+  const allFailed = teams.length > 0 && teams.every((tm) => !tm.ok && tm.error !== "not_found");
+  const health = pollHealth({
+    failSince: Number(await db.getMeta(env, "poll_fail_since")) || 0,
+    lastAlert: Number(await db.getMeta(env, "poll_last_alert")) || 0,
+  }, allFailed, t);
+  stmts.push(db.setMetaStmt(env, "poll_fail_since", health.failSince));
+  stmts.push(db.setMetaStmt(env, "poll_last_alert", health.lastAlert));
   await env.DB.batch(stmts);
 
   let notified = 0;
@@ -155,7 +165,8 @@ async function apiIngest(request, env) {
     notified += await deliver(env, g, notes);
     await db.saveGuild(env, g);
   }
-  return json({ ok: true, teams_updated: okIds.length, guilds_synced: guilds.length, notifications: notified });
+  return json({ ok: true, teams_updated: okIds.length, guilds_synced: guilds.length, notifications: notified,
+    failing_since: health.failSince || null, alert: health.alert });
 }
 
 // ------------------------------------------------------------------ interactions

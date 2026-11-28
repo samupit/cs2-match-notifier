@@ -121,6 +121,10 @@ wants the bot on their server.
 - **`/cs2 settings` shows ⚠️ Problem:** the bot can't post in the channel. Give it *View Channel*,
   *Send Messages* and *Embed Links*, then run `/cs2 test`.
 - **Team shows ⏳ for a long time:** look at the latest **Poll HLTV** run in GitHub Actions.
+- **GitHub emails about a failed "Poll HLTV" run:** one-off HLTV errors are retried and ignored. A run
+  only fails, and GitHub only emails you, when HLTV has been failing for about an hour, and then at
+  most every 6 hours while it lasts. Single failed runs show up as warnings in the Actions tab.
+  To change GitHub's emails themselves: github.com/settings/notifications → System → Actions.
 - **Poll HLTV fails with 403:** HLTV is blocking GitHub's servers. Run the poller from any
   always-on device instead (a Raspberry Pi, a PC), e.g. every 10 minutes with Task Scheduler or cron:
   `python poller/poll.py` with `WORKER_URL` and `INGEST_SECRET` set.
