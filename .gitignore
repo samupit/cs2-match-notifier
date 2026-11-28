@@ -9,3 +9,6 @@ state.json
 node_modules/
 .wrangler/
 __pycache__/
+
+# Generated shared secret
+ingest-secret.txt

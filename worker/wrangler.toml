@@ -9,11 +9,11 @@ crons = ["* * * * *"]
 [[d1_databases]]
 binding = "DB"
 database_name = "cs2-notifier"
-database_id = "REPLACE_WITH_YOUR_D1_DATABASE_ID"   # printed by: npx wrangler d1 create cs2-notifier
+database_id = "952242a1-529c-4350-9d5c-004fc287cb93"   # printed by: npx wrangler d1 create cs2-notifier
 
 [vars]
-DISCORD_APP_ID = "REPLACE_WITH_YOUR_APPLICATION_ID"
-GITHUB_REPO = "your-github-name/your-repo"   # repository that contains .github/workflows/poll.yml
+DISCORD_APP_ID = "1576135472915283968"
+GITHUB_REPO = "samupit/cs2-match-notifier"   # repository that contains .github/workflows/poll.yml
 GITHUB_WORKFLOW = "poll.yml"
 GITHUB_BRANCH = "main"
 POLL_MINUTES = "10"
