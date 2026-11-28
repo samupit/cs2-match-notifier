@@ -1,0 +1,16 @@
+{
+  "name": "cs2-match-notifier",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "test": "node --test test/*.test.js",
+    "db:init": "wrangler d1 execute cs2-notifier --remote --file=schema.sql",
+    "db:init:local": "wrangler d1 execute cs2-notifier --local --file=schema.sql",
+    "register": "node scripts/register.mjs"
+  },
+  "devDependencies": {
+    "wrangler": "^4.169.0"
+  }
+}

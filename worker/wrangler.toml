@@ -1,0 +1,25 @@
+name = "cs2-match-notifier"
+main = "src/index.js"
+compatibility_date = "2025-09-01"
+
+# Runs every minute: sends due reminders, and every POLL_MINUTES asks GitHub Actions to fetch HLTV.
+[triggers]
+crons = ["* * * * *"]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "cs2-notifier"
+database_id = "REPLACE_WITH_YOUR_D1_DATABASE_ID"   # printed by: npx wrangler d1 create cs2-notifier
+
+[vars]
+DISCORD_APP_ID = "REPLACE_WITH_YOUR_APPLICATION_ID"
+GITHUB_REPO = "your-github-name/your-repo"   # repository that contains .github/workflows/poll.yml
+GITHUB_WORKFLOW = "poll.yml"
+GITHUB_BRANCH = "main"
+POLL_MINUTES = "10"
+
+# Secrets (set with `npx wrangler secret put NAME`, never put them in this file):
+#   DISCORD_TOKEN       bot token
+#   DISCORD_PUBLIC_KEY  "Public Key" from the Discord developer portal
+#   INGEST_SECRET       any long random string, also stored as a GitHub Actions secret
+#   GITHUB_TOKEN        fine-grained GitHub token with "Actions: read and write" on GITHUB_REPO

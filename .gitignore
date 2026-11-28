@@ -1,0 +1,11 @@
+# Secrets - never commit these
+.env
+.dev.vars
+worker/.dev.vars
+
+# Local state / build output
+state.json
+*.db
+node_modules/
+.wrangler/
+__pycache__/

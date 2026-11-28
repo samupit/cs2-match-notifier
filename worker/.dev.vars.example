@@ -1,0 +1,3 @@
+# Copy to .dev.vars (it is git-ignored). Used by `npm run register` on your own computer.
+DISCORD_TOKEN=
+DISCORD_APP_ID=
