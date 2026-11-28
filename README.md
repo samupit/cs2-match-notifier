@@ -104,8 +104,6 @@ https://discord.com/oauth2/authorize?client_id=YOUR_APP_ID&scope=bot+application
 In the server: `/cs2 setup` → `/cs2 follow` → `/cs2 test`. Share the same link with anyone who
 wants the bot on their server.
 
-If you ran the earlier Python bot (`bot.py`), stop it now, or you'll get every notification twice.
-
 ---
 
 ## Costs and limits (free tiers)
@@ -142,5 +140,3 @@ python ..\poller\hltv.py 4608   # live HLTV check (needs: pip install -r ..\poll
 - `worker/src/db.js`, `worker/schema.sql`: storage
 - `worker/src/commands-def.js`, `worker/scripts/register.mjs`: slash command definitions and registration
 - `poller/`: HLTV fetcher run by `.github/workflows/poll.yml`
-- `bot.py`, `hltv.py`, `scheduler.py`, `test_scheduler.py`: the earlier single-server bot that
-  ran on your PC. You can delete these once the Worker version runs.
